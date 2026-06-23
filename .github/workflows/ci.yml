@@ -43,7 +43,7 @@ jobs:
         run: dotnet pack src/ToPdfNet.Cli/ToPdfNet.Cli.csproj --configuration Release --no-build --no-restore --output artifacts/packages
 
       - name: Upload packages
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: packages
           path: artifacts/packages/*
