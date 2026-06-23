@@ -1,15 +1,15 @@
 <Project>
   <PropertyGroup>
-    <Authors>ToPdfNet contributors</Authors>
-    <Company>ToPdfNet contributors</Company>
-    <Copyright>Copyright (c) 2026 ToPdfNet contributors</Copyright>
+    <Authors>Aakash Polra</Authors>
+    <Company>Aakash Polra</Company>
+    <Copyright>Copyright (c) 2026 Aakash Polra and ToPdfNet contributors</Copyright>
     <RepositoryUrl>https://github.com/aakashpolra/ToPdfNet</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <VersionPrefix>1.0.0</VersionPrefix>
     <PackageProjectUrl>https://github.com/aakashpolra/ToPdfNet</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageTags>pdf;html;css;report;managed;cross-platform</PackageTags>
-    <PackageReleaseNotes>Initial ToPdfNet release with managed HTML-to-PDF rendering, CLI tool, and sample gallery.</PackageReleaseNotes>
+    <PackageTags>html-to-pdf;html2pdf;pdf;pdf-generation;csharp;dotnet;managed;pure-dotnet;browserless;no-chromium;no-native-dependencies;reports;invoices</PackageTags>
+    <PackageReleaseNotes>Initial ToPdfNet release with pure managed .NET HTML-to-PDF rendering, CLI tool, and sample gallery.</PackageReleaseNotes>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <Deterministic>true</Deterministic>

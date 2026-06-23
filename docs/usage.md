@@ -1,6 +1,8 @@
 # Usage
 
 Install the package, import the `ToPdfNet` namespace, and call `ToPdf`.
+ToPdfNet is intended for single-file, report-style HTML that should convert to
+PDF without Chromium, wkhtmltopdf, native binaries, or browser automation.
 
 ```csharp
 using ToPdfNet;

@@ -4,7 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <PackageId>ToPdfNet.Cli</PackageId>
     <Title>ToPdfNet CLI</Title>
-    <Description>Command-line HTML to PDF converter powered by ToPdfNet.</Description>
+    <Description>Command-line HTML to PDF converter for single-file HTML, powered by pure managed ToPdfNet rendering without Chromium, wkhtmltopdf, or native binaries.</Description>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>topdfnet</ToolCommandName>
     <PackageReadmeFile>README.md</PackageReadmeFile>

@@ -3,7 +3,7 @@
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <PackageId>ToPdfNet</PackageId>
     <Title>ToPdfNet</Title>
-    <Description>Pure managed .NET HTML and CSS subset to PDF rendering for report generation.</Description>
+    <Description>Convert single-file HTML to PDF in C# and .NET with a pure managed, browserless renderer. No Chromium, wkhtmltopdf, native binaries, or external processes; suited for reports, invoices, and simple server-side PDFs.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IncludeSymbols>true</IncludeSymbols>
