@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-pack:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Restore
+        run: dotnet restore ToPdfNet.slnx
+
+      - name: Build
+        run: dotnet build ToPdfNet.slnx --configuration Release --no-restore
+
+      - name: Test .NET 8
+        run: dotnet test tests/ToPdfNet.Tests/ToPdfNet.Tests.csproj --configuration Release --framework net8.0 --no-build --no-restore
+
+      - name: Test .NET 10
+        run: dotnet test tests/ToPdfNet.Tests/ToPdfNet.Tests.csproj --configuration Release --framework net10.0 --no-build --no-restore
+
+      - name: Pack library
+        run: dotnet pack src/ToPdfNet/ToPdfNet.csproj --configuration Release --no-build --no-restore --output artifacts/packages
+
+      - name: Pack CLI
+        run: dotnet pack src/ToPdfNet.Cli/ToPdfNet.Cli.csproj --configuration Release --no-build --no-restore --output artifacts/packages
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/packages/*

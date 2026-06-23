@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ToPdfNet.Cli/ToPdfNet.Cli.csproj" />
+    <Project Path="src/ToPdfNet/ToPdfNet.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ToPdfNet.Tests/ToPdfNet.Tests.csproj" />
+  </Folder>
+</Solution>

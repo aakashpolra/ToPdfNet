@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <PackageId>ToPdfNet.Cli</PackageId>
+    <Title>ToPdfNet CLI</Title>
+    <Description>Command-line HTML to PDF converter powered by ToPdfNet.</Description>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>topdfnet</ToolCommandName>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ToPdfNet\ToPdfNet.csproj" />
+  </ItemGroup>
+</Project>

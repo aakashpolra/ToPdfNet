@@ -1,0 +1,56 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package version, for example 1.0.0"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "value=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Restore
+        run: dotnet restore ToPdfNet.slnx
+
+      - name: Build
+        run: dotnet build ToPdfNet.slnx --configuration Release --no-restore -p:Version=${{ steps.version.outputs.value }}
+
+      - name: Test
+        run: dotnet test ToPdfNet.slnx --configuration Release --no-build --no-restore
+
+      - name: Pack
+        run: |
+          dotnet pack src/ToPdfNet/ToPdfNet.csproj --configuration Release --no-build --no-restore --output artifacts/packages -p:PackageVersion=${{ steps.version.outputs.value }}
+          dotnet pack src/ToPdfNet.Cli/ToPdfNet.Cli.csproj --configuration Release --no-build --no-restore --output artifacts/packages -p:PackageVersion=${{ steps.version.outputs.value }}
+
+      - name: Publish to NuGet
+        run: dotnet nuget push "artifacts/packages/*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate

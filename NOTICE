@@ -1,0 +1,7 @@
+ToPdfNet
+Copyright (c) 2026 ToPdfNet contributors.
+
+This project is licensed under the MIT License.
+
+Third-party dependencies are listed in THIRD-PARTY-NOTICES.md. The runtime
+library uses only managed .NET dependencies with permissive licenses.
