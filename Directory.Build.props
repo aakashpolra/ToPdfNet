@@ -3,10 +3,10 @@
     <Authors>ToPdfNet contributors</Authors>
     <Company>ToPdfNet contributors</Company>
     <Copyright>Copyright (c) 2026 ToPdfNet contributors</Copyright>
-    <RepositoryUrl>https://github.com/topdfnet/topdfnet</RepositoryUrl>
+    <RepositoryUrl>https://github.com/aakashpolra/ToPdfNet</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <VersionPrefix>1.0.0</VersionPrefix>
-    <PackageProjectUrl>https://github.com/topdfnet/topdfnet</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/aakashpolra/ToPdfNet</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>pdf;html;css;report;managed;cross-platform</PackageTags>
     <PackageReleaseNotes>Initial ToPdfNet release with managed HTML-to-PDF rendering, CLI tool, and sample gallery.</PackageReleaseNotes>

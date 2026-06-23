@@ -16,6 +16,10 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - name: Checkout
@@ -52,5 +56,11 @@ jobs:
           dotnet pack src/ToPdfNet/ToPdfNet.csproj --configuration Release --no-build --no-restore --output artifacts/packages -p:PackageVersion=${{ steps.version.outputs.value }}
           dotnet pack src/ToPdfNet.Cli/ToPdfNet.Cli.csproj --configuration Release --no-build --no-restore --output artifacts/packages -p:PackageVersion=${{ steps.version.outputs.value }}
 
+      - name: NuGet trusted publishing login
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: aakashpolra
+
       - name: Publish to NuGet
-        run: dotnet nuget push "artifacts/packages/*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push "artifacts/packages/*.nupkg" --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
