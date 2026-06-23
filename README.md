@@ -1,13 +1,11 @@
 # ToPdfNet
 
-ToPdfNet is a pure managed .NET and C# HTML-to-PDF converter for single-file and
-report-oriented HTML. It converts HTML strings, files, and streams to PDF without
-Chromium, headless Chrome, wkhtmltopdf, CEF, System.Drawing, WPF, SkiaSharp,
-native binaries, or external browser processes.
+ToPdfNet converts HTML to PDF in C# and .NET without a browser engine. It is a
+pure managed renderer for single-file and report-style HTML: no Chromium,
+wkhtmltopdf, native binaries, or external processes.
 
-The library is designed for invoices, tabular reports, statements, simple
-letters, and server-side PDF generation where deployment simplicity matters more
-than browser-perfect layout.
+Use it for invoices, reports, statements, letters, and server-side PDFs where
+simple deployment matters more than pixel-perfect browser layout.
 
 ## Install
 
@@ -98,13 +96,11 @@ without building the project first.
 ## How It Works
 
 ToPdfNet parses HTML with HtmlAgilityPack, resolves a small CSS subset, and draws
-PDF pages with PDFsharp. It supports deterministic report structures: text,
-headings, paragraphs, simple blocks, lists, tables, borders, backgrounds, local
-images, and base64 data URI images.
+PDF pages with PDFsharp. It supports report basics: text, headings, blocks,
+lists, tables, borders, backgrounds, local images, and base64 data URI images.
 
-It intentionally does not execute JavaScript, fetch remote network resources, or
-try to reproduce browser layout algorithms. For pixel-perfect webpage capture,
-use a browser-backed renderer in a separate application boundary.
+It does not run JavaScript, fetch remote resources, or emulate browser layout.
+For pixel-perfect webpage capture, use a browser-backed renderer.
 
 ## Supported HTML And CSS
 

@@ -9,7 +9,7 @@
     <PackageProjectUrl>https://github.com/aakashpolra/ToPdfNet</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>html-to-pdf;html2pdf;pdf;pdf-generation;csharp;dotnet;managed;pure-dotnet;browserless;no-chromium;no-native-dependencies;reports;invoices</PackageTags>
-    <PackageReleaseNotes>Initial ToPdfNet release with pure managed .NET HTML-to-PDF rendering, CLI tool, and sample gallery.</PackageReleaseNotes>
+    <PackageReleaseNotes>Initial release with pure managed .NET HTML-to-PDF rendering, CLI tool, and sample gallery.</PackageReleaseNotes>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <Deterministic>true</Deterministic>
